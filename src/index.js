@@ -1,12 +1,9 @@
 import "dotenv/config";
-
 import mongoose from "mongoose";
 import { DB_NAME } from "./constants.js";
-//import app from "./app.js";
-
 import connectDB from "./db/db.js";
 
-// Do not open the HTTP server until MongoDB connects successfully.
+
 connectDB()
 .then(() => {
     app.listen(process.env.PORT || 8000 , () => {
@@ -16,6 +13,7 @@ connectDB()
         console.error("Error starting the server:", error);
     })
 })
+
 .catch((error) => {
   console.error("Error occuring to MongoDB:", error);
 });
