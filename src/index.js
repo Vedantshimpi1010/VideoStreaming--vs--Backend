@@ -11,12 +11,51 @@ connectDB()
     })
     app.on("error", (error) => {
         console.error("Error starting the server:", error);
+        throw error;
     })
 })
 
+
+
+
 .catch((error) => {
-  console.error("Error occuring to MongoDB:", error);
+  console.error("MONGODB connection failed !!! :", error);
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
