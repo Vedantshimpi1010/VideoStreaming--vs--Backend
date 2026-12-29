@@ -1,6 +1,6 @@
 import mongoose, {Schema} from 'mongoose';
 import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcrypt';
 
 const userSchema = new mongoose.Schema({
     username : {
@@ -51,13 +51,13 @@ const userSchema = new mongoose.Schema({
 
 
 
-userSchema.pre("save", async function(next){
+userSchema.pre("save", async function(){
     // check whtehter the passowrd is modified or not
-    if(!this.isModified("password")) return next();
+    if(!this.isModified("password")) return;
 
     // convert the password in hash 
-    this.password =  bcrypt.hash(this.password,10);
-    next();
+    this.password = await bcrypt.hash(this.password,10);
+    
 })
 
 

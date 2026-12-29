@@ -25,7 +25,6 @@ const videoSchema = new mongoose.Schema({
     duration: {
         type: Number,
         required: true,
-        trim: true,
     },
     views: {
         type: Number,
